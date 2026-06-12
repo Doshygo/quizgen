@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(winget install *)",
+      "PowerShell(choco *)",
+      "PowerShell($url = \"https://github.com/git-for-windows/git/releases/download/v2.47.1.windows.1/Git-2.47.1-64-bit.exe\"; $output = \"$env:TEMP\\\\Git-Installer.exe\"; Invoke-WebRequest -Uri $url -OutFile $output -UseBasicParsing; Write-Output \"Downloaded to: $output\")",
+      "PowerShell(Start-Process -FilePath \"$env:TEMP\\\\Git-Installer.exe\" -ArgumentList '/VERYSILENT /NORESTART /NOCANCEL /SP- /CLOSEAPPLICATIONS /RESTARTAPPLICATIONS' -Wait -NoNewWindow; Write-Output \"Installer exit code: $LASTEXITCODE\")",
+      "PowerShell($gitPath = \"C:\\\\Program Files\\\\Git\\\\bin\\\\git.exe\"; if \\(Test-Path $gitPath\\) { & $gitPath --version } else { $gitPath = \"C:\\\\Program Files \\(x86\\)\\\\Git\\\\bin\\\\git.exe\"; if \\(Test-Path $gitPath\\) { & $gitPath --version } else { Write-Output \"Git not found in standard locations\" } })",
+      "PowerShell($git = \"C:\\\\Program Files\\\\Git\\\\bin\\\\git.exe\"; cd C:\\\\Users\\\\Administrator\\\\Desktop\\\\quizgen; & $git init; & $git remote add origin https://github.com/Doshygo/quizgen.git; & $git remote -v)",
+      "PowerShell($git = \"C:\\\\Program Files\\\\Git\\\\bin\\\\git.exe\"; cd C:\\\\Users\\\\Administrator\\\\Desktop\\\\quizgen; & $git fetch origin)",
+      "PowerShell($git = \"C:\\\\Program Files\\\\Git\\\\bin\\\\git.exe\"; cd C:\\\\Users\\\\Administrator\\\\Desktop\\\\quizgen; Write-Output \"=== Remote files ===\"; & $git ls-tree -r --name-only origin/main; Write-Output \"`n=== Local files \\(untracked\\) ===\"; & $git status --short)",
+      "PowerShell($git = \"C:\\\\Program Files\\\\Git\\\\bin\\\\git.exe\"; cd C:\\\\Users\\\\Administrator\\\\Desktop\\\\quizgen; & $git checkout -b main origin/main; & $git status)",
+      "PowerShell($git = \"C:\\\\Program Files\\\\Git\\\\bin\\\\git.exe\"; cd C:\\\\Users\\\\Administrator\\\\Desktop\\\\quizgen; & $git branch -a; Write-Output \"---\"; Get-ChildItem -Recurse -File | Measure-Object | Select-Object Count)",
+      "PowerShell($git = \"C:\\\\Program Files\\\\Git\\\\bin\\\\git.exe\"; cd C:\\\\Users\\\\Administrator\\\\Desktop\\\\quizgen; & $git add -A; & $git status)"
+    ]
+  }
+}
